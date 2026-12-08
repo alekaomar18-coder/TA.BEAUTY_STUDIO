@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TA.BEAUTY_STUDIO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf6f2;
+    color: #493832;
+}
+
+header {
+    background: #fffaf7;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493832;
+    margin: 8px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b68079;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    color: white;
+    background:
+    linear-gradient(rgba(40,25,20,.45),
+    rgba(40,25,20,.45)),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 6vw, 70px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background: #b98c83;
+    color: white;
+    padding: 16px 30px;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #94685f;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 75px 7%;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    text-align: center;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #957c73;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 25px #4938320d;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 18px 0 10px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #806c64;
+}
+
+.price {
+    display: block;
+    margin: 15px;
+    font-size: 21px;
+    color: #ad7b70;
+}
+
+.about {
+    background: #eee0d8;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.booking {
+    background: #f0e3df;
+}
+
+form {
+    max-width: 550px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #dbcac3;
+    background: #fdfaf8;
+    border-radius: 5px;
+    font-size: 15px;
+    color: #493832;
+}
+
+form button {
+    width: 100%;
+}
+
+#result {
+    text-align: center;
+    color: #527b58;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.stars {
+    color: #bc9561;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #493832;
+    color: #fff6f0;
+    text-align: center;
+    padding: 40px 20px;
+    line-height: 2;
+}
+
+.chat-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    background: #b98c83;
+    color: white;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #0002;
+    z-index: 10;
+}
+
+.chat {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: min(320px, 90vw);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 30px #0002;
+    z-index: 10;
+}
+
+.chat p {
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        line-height: 2.5;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TA.BEAUTY_STUDIO</div>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#services">Услуги</a>
+        <a href="#masters">Мастера</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>TA.BEAUTY_STUDIO</h1>
+    <p>Искусство красоты. Забота о тебе.<br>
+    Подчеркни свою индивидуальность.</p>
+    <a href="#booking" class="btn">
+        Записаться онлайн
+    </a>
+</div>
+
+<section class="about" id="about">
+    <h2>Красота начинается с тебя</h2>
+    <p>
+        TA.BEAUTY_STUDIO — пространство красоты,
+        гармонии и вдохновения. Мы создаём
+        атмосферу комфорта, где каждая девушка
+        может почувствовать себя особенной.
+        Индивидуальный подход, профессиональные
+        мастера и внимание к каждой детали.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Наши услуги</h2>
+    <p class="subtitle">BEAUTY & CARE</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"
+            alt="Маникюр">
+            <h3>Маникюр</h3>
+            <p>Уход за ногтями и стильное покрытие.</p>
+            <span class="price">от 7 000 ₸</span>
+            <a class="btn" href="#booking"
+            onclick="chooseService('Маникюр')">
+                Записаться
+            </a>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80"
+            alt="Уход за волосами">
+            <h3>Волосы</h3>
+            <p>Стрижки, укладки и уход за волосами.</p>
+            <span class="price">от 8 000 ₸</span>
+            <a class="btn" href="#booking"
+            onclick="chooseService('Волосы')">
+                Записаться
+            </a>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80"
+            alt="Макияж">
+            <h3>Макияж</h3>
+            <p>Дневной и вечерний макияж.</p>
+            <span class="price">от 12 000 ₸</span>
+            <a class="btn" href="#booking"
+            onclick="chooseService('Макияж')">
+                Записаться
+            </a>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"
+            alt="Уход за лицом">
+            <h3>Уход за лицом</h3>
+            <p>Уходовые процедуры для твоей кожи.</p>
+            <span class="price">от 10 000 ₸</span>
+            <a class="btn" href="#booking"
+            onclick="chooseService('Уход за лицом')">
+                Записаться
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section id="masters">
+    <h2>Наши мастера</h2>
+    <p class="subtitle">MEET OUR TEAM</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Алина</h3>
+            <p>Мастер ногтевого сервиса</p>
+        </div>
+
+        <div class="card">
+            <h3>Диана</h3>
+            <p>Стилист-парикмахер</p>
+        </div>
+
+        <div class="card">
+            <h3>Аружан</h3>
+            <p>Визажист</p>
+        </div>
+
+        <div class="card">
+            <h3>Мадина</h3>
+            <p>Мастер ухода за лицом</p>
+        </div>
+    </div>
+</section>
+
+<section class="booking" id="booking">
+    <h2>Онлайн-запись</h2>
+    <p class="subtitle">YOUR BEAUTY TIME</p>
+
+    <form id="bookingForm">
+
+        <label>Ваше имя</label>
+        <input type="text" id="name"
+        placeholder="Введите имя" required>
+
+        <label>Номер телефона</label>
+        <input type="tel" id="phone"
+        placeholder="+7 700 000 00 00" required>
+
+        <label>Выберите услугу</label>
+        <select id="service" required>
+            <option value="">Выберите услугу</option>
+            <option>Маникюр</option>
+            <option>Волосы</option>
+            <option>Макияж</option>
+            <option>Уход за лицом</option>
+        </select>
+
+        <label>Выберите мастера</label>
+        <select id="master" required>
+            <option value="">Выберите мастера</option>
+            <option>Любой мастер</option>
+            <option>Алина</option>
+            <option>Диана</option>
+            <option>Аружан</option>
+            <option>Мадина</option>
+        </select>
+
+        <label>Дата посещения</label>
+        <input type="date" id="date" required>
+
+        <label>Время посещения</label>
+        <select id="time" required>
+            <option value="">Выберите время</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:00</option>
+        </select>
+
+        <button type="submit" class="btn">
+            Оформить запись
+        </button>
+
+        <p id="result"></p>
+    </form>
+</section>
+
+<section id="reviews">
+    <h2>Отзывы клиентов</h2>
+    <p class="subtitle">Примеры отзывов</p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Прекрасная атмосфера и отличный сервис!</p>
+            <h3>Алина</h3>
+        </div>
+
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Очень понравился результат. Обязательно вернусь!</p>
+            <h3>София</h3>
+        </div>
+
+        <div class="card">
+            <div class="stars">★★★★★</div>
+            <p>Красивый салон и внимательные мастера.</p>
+            <h3>Аружан</h3>
+        </div>
+    </div>
+</section>
+
+<footer id="contacts">
+    <h2>TA.BEAUTY_STUDIO</h2>
+    <p>Астана, Казахстан</p>
+    <p>Режим работы: 10:00 – 20:00</p>
+    <p>Каждый день</p>
+    <p>© 2026 TA.BEAUTY_STUDIO</p>
+</footer>
+
+<button class="chat-button" onclick="toggleChat()">
+    ✦
+</button>
+
+<div class="chat" id="chat">
+    <h3>Beauty Assistant</h3>
+    <small>Демо-помощник</small>
+    <p id="answer">
+        Привет! Я помощник TA.BEAUTY_STUDIO.
+        Чем могу помочь?
+    </p>
+    <input id="question" type="text"
+    placeholder="Напишите ваш вопрос">
+    <button class="btn" onclick="reply()">
+        Отправить
+    </button>
+</div>
+
+<script>
+function chooseService(service) {
+    document.getElementById('service').value = service;
+}
+
+const today = new Date();
+const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset()*60000
+).toISOString().slice(0,10);
+
+document.getElementById('date').min = localDate;
+
+document.getElementById('bookingForm')
+.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const service = document.getElementById('service').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+
+    document.getElementById('result').textContent =
+        name + ', тестовая заявка сформирована: ' +
+        service + ', ' + date + ' в ' + time +
+        '. Демо-режим: заявка не отправлена в салон.';
+
+    this.reset();
+});
+
+function toggleChat() {
+    const chat = document.getElementById('chat');
+
+    chat.style.display =
+        chat.style.display === 'block'
+        ? 'none' : 'block';
+}
+
+function reply() {
+    const question = document.getElementById('question')
+    .value.toLowerCase();
+
+    let answer = 'Вы можете выбрать услугу и записаться через форму онлайн-записи.';
+
+    if (question.includes('маникюр')) {
+        answer = 'Стоимость маникюра начинается от 7 000 тенге.';
+    } else if (question.includes('макияж')) {
+        answer = 'Стоимость макияжа начинается от 12 000 тенге.';
+    } else if (question.includes('цен')) {
+        answer = 'Все цены представлены в разделе «Наши услуги».';
+    } else if (question.includes('время') ||
+               question.includes('работ')) {
+        answer = 'Салон работает ежедневно с 10:00 до 20:00.';
+    } else if (question.includes('где') ||
+               question.includes('адрес')) {
+        answer = 'Наш салон находится в Астане. Точный адрес будет добавлен позднее.';
+    }
+
+    document.getElementById('answer').textContent = answer;
+    document.getElementById('question').value = '';
+}
+</script>
+
+</body>
+</html>
